@@ -2,6 +2,7 @@
 /*
     TestCommand = Comando de teste.
 */
+
 namespace test_command;
 
 use test_command\purposes\Tests;
@@ -31,7 +32,7 @@ abstract class TC
      */
     private static function existsBreakpoints()
     {
-        return static::$breakpoints instanceof Breakpoints? true: false;
+        return static::$breakpoints instanceof Breakpoints ? true : false;
     }
 
     public static function halt($output = array(), $condition = true)
@@ -48,7 +49,7 @@ abstract class TC
     {
         self::getBreakpoints()->rollback($output, $condition);
     }
-    
+
     /**
      * Method existsTests
      *
@@ -56,7 +57,7 @@ abstract class TC
      */
     private static function existsTests()
     {
-        return static::$tests instanceof Tests? true: false;
+        return static::$tests instanceof Tests ? true : false;
     }
 
     /**
@@ -81,7 +82,7 @@ abstract class TC
      * @return void
      * 
      */
-    public function assertBool($callback, $title = __FUNCTION__)
+    public static function assertBool($callback, $title = __FUNCTION__)
     {
         self::getTests()->assertBool($callback, $title);
     }
@@ -95,7 +96,7 @@ abstract class TC
      * @return void
      * 
      */
-    public function assertString($callback, $title = __FUNCTION__)
+    public static function assertString($callback, $title = __FUNCTION__)
     {
         self::getTests()->assertString($callback, $title);
     }
@@ -109,7 +110,7 @@ abstract class TC
      * @return void
      * 
      */
-    public function assertInt($callback, $title = __FUNCTION__)
+    public static function assertInt($callback, $title = __FUNCTION__)
     {
         self::getTests()->assertInt($callback, $title);
     }
@@ -122,7 +123,7 @@ abstract class TC
      * @return void
      * 
      */
-    public function assertFloat($callback, $title = __FUNCTION__)
+    public static function assertFloat($callback, $title = __FUNCTION__)
     {
         self::getTests()->assertFloat($callback, $title);
     }
@@ -136,7 +137,7 @@ abstract class TC
      * @return void
      * 
      */
-    public function assertArray($callback, $title = __FUNCTION__)
+    public static function assertArray($callback, $title = __FUNCTION__)
     {
         self::getTests()->assertArray($callback, $title);
     }
@@ -150,7 +151,7 @@ abstract class TC
      * @return void
      * 
      */
-    public function assertObject($callback, $title = __FUNCTION__)
+    public static function assertObject($callback, $title = __FUNCTION__)
     {
         self::getTests()->assertObject($callback, $title);
     }
@@ -164,7 +165,7 @@ abstract class TC
      * @return void
      * .
      */
-    public function assertResource($callback, $title = __FUNCTION__)
+    public static function assertResource($callback, $title = __FUNCTION__)
     {
         self::getTests()->assertResource($callback, $title);
     }
@@ -354,9 +355,9 @@ abstract class TC
      */
     private static function existsArchives()
     {
-        return static::$archives instanceof Archives? true: false;
+        return static::$archives instanceof Archives ? true : false;
     }
-    
+
     /**
      * Method getTests
      *
@@ -364,7 +365,9 @@ abstract class TC
      */
     private static function getTests()
     {
-        if(!self::existsTests()){self::setTests(new \test_command\purposes\Tests());}
+        if (!self::existsTests()) {
+            self::setTests(new \test_command\purposes\Tests());
+        }
         return self::$tests;
     }
 
@@ -372,12 +375,12 @@ abstract class TC
      * Set the value of tests
      *
      * @return  void
-     */ 
+     */
     private static function setTests($tests)
     {
-        if(isset($tests) && !empty($tests)) self::$tests = $tests;
+        if (isset($tests) && !empty($tests)) self::$tests = $tests;
     }
-    
+
     /**
      * Method getArchives
      *
@@ -385,7 +388,9 @@ abstract class TC
      */
     private static function getArchives()
     {
-        if(!self::existsArchives()){self::setArchives(new Archives());}
+        if (!self::existsArchives()) {
+            self::setArchives(new Archives());
+        }
         return self::$archives;
     }
 
@@ -393,10 +398,10 @@ abstract class TC
      * Set the value of archives
      *
      * @return  void
-     */ 
+     */
     private static function setArchives($archives)
     {
-        if(isset($archives) && !empty($archives)) self::$archives = $archives;
+        if (isset($archives) && !empty($archives)) self::$archives = $archives;
     }
 
     /**
@@ -406,7 +411,9 @@ abstract class TC
      */
     private static function getBreakpoints()
     {
-        if(!self::existsBreakpoints()){self::setBreakpoints(new Breakpoints());}
+        if (!self::existsBreakpoints()) {
+            self::setBreakpoints(new Breakpoints());
+        }
         return self::$breakpoints;
     }
 
@@ -414,9 +421,9 @@ abstract class TC
      * Set the value of breakpoints
      *
      * @return  void
-     */ 
+     */
     private static function setBreakpoints($breakpoints)
     {
-        if(isset($breakpoints) && !empty($breakpoints)) self::$breakpoints = $breakpoints;
+        if (isset($breakpoints) && !empty($breakpoints)) self::$breakpoints = $breakpoints;
     }
 }
